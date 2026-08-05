@@ -1,9 +1,10 @@
 import { Navigate } from "react-router";
+import { useAuthStore } from "../store/authStore";
 
 export const ProtectedRoute = ({ children }: { children: any }) => {
-  const token = "";
+  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
 
-  if (!token) {
+  if (!isAuthenticated) {
     return <Navigate to="/" replace />;
   }
 
