@@ -1,7 +1,5 @@
+import DashboardContainer from "../features/dashboard/dashboard.container";
+
 export const DashboardPage = () => {
-  return (
-    <div>
-      <p>Dashboard</p>
-    </div>
-  );
+  return <DashboardContainer />;
 };
