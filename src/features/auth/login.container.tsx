@@ -1,31 +1,37 @@
-import { useState } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 import "./login.container.css";
 import { useAuthStore } from "../../store/authStore";
 import { useNavigate } from "react-router";
+import { AUTH_URL } from "../../env/dummy-env";
+
+type LoginForm = {
+  username: string;
+  password: string;
+};
 
 const LoginContainer = () => {
   const navigate = useNavigate();
   const login = useAuthStore((state) => state.login);
 
-  const [form, setForm] = useState<any>({
+  const [form, setForm] = useState<LoginForm>({
     username: "",
     password: "",
   });
 
-  const handleOnChange = (event) => {
+  const handleOnChange = (event: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = event.target;
 
-    setForm((prev) => ({
+    setForm((prev: LoginForm) => ({
       ...prev,
       [name]: value,
     }));
   };
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     try {
-      const response = await fetch("https://dummyjson.com/auth/login", {
+      const response = await fetch(AUTH_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -2,7 +2,7 @@ import "./layout.css";
 import Sidebar from "./sidebar";
 import Navbar from "./navbar";
 
-const Layout = ({ children }: { children: any }) => {
+const Layout = ({ children }: { children: React.ReactElement }) => {
   return (
     <div className="layout">
       <Sidebar />
