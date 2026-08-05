@@ -45,7 +45,7 @@ const LoginContainer = () => {
         throw new Error("Access token not found");
       }
 
-      login(result.accessToken);
+      login(result);
       navigate("/dashboard");
     } catch (error) {
       alert(error);
